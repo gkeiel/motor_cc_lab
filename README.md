@@ -6,6 +6,7 @@ Interface web para **simulação e controle de um motor CC**. A planta virtual �
 
 Os seguintes programas de controladores estão disponíveis:
 - [PID posição angular](./posicao_angular_pid)
+- [PMR posição angular](./posicao_angular_pmr)
 
 ## Recursos
 
