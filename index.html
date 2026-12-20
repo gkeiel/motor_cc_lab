@@ -15,10 +15,7 @@
         <nav class="nav-list">
           <a class="nav-item active" href="#overview"
             ><span>▦</span> Visão geral</a
-          ><a class="nav-item" href="#telemetry"><span>⌁</span> Medições</a
-          ><a class="nav-item" href="#parameters"
-            ><span>☷</span> Parâmetros da planta</a
-          >
+          ><a class="nav-item" href="#telemetry"><span>⌁</span> Medições</a>
         </nav>
       </aside>
       <main class="main" id="overview">
@@ -28,12 +25,6 @@
             <p>
               Controle real e planta virtual. Explore o controle de posição e velocidade angular com seu Arduino em malha fechada.
             </p>
-          </div>
-          <div class="heading-actions">
-            <button class="button button-quiet" id="resetBtn">
-              <span>↻</span> Reiniciar</button
-            ><button class="button button-primary" id="runBtn">
-              <span class="run-symbol">▶</span> Iniciar </button>
           </div>
         </section>
         <section class="status-strip">
@@ -160,6 +151,19 @@
               </div>
             </div>
           </article>
+          <article class="panel operation-panel" id="operationPanel">
+            <div class="panel-head"><div>
+              <h2>Parâmetros do controlador</h2></div>
+            </div>
+            <div class="param-grid operation-grid">
+              <label><span>Referência angular <small>θ<sup>*</sup></small></span><div><input id="virtualReference" type="number" min="-6.283" max="6.283" step="0.01" value="3.14"><small>rad</small></div></label>
+              <label><span>Limite de controle</span><div><input id="pidLimit" type="number" min="1" max="255" step="1"><small>PWM</small></div></label>
+              <label><span>Ganho proporcional <small>k<sub>p</sub></small></span><div><input id="pidKp" type="number" min="0" step="1"><small></small></div></label>
+              <label><span>Ganho integral <small>k<sub>i</sub></small></span><div><input id="pidKi" type="number" min="0" step="0.1"><small></small></div></label>
+              <label><span>Ganho derivativo <small>k<sub>d</sub></small></span><div><input id="pidKd" type="number" min="0" step="0.1"><small></small></div></label>
+            </div>
+            <div class="operation-foot"><div><button class="button button-quiet" id="resetBtn">Reiniciar</button><button class="button button-primary" id="runBtn"><span class="run-symbol">▶</span> Iniciar</button></div></div>
+          </article>
           <article class="panel signal-panel">
             <div class="panel-head">
               <div><h2>Sinais</h2></div>
@@ -210,7 +214,6 @@
               <p id="serialSupport">Web Serial · 115200 baud</p>
             </div>
           </article>
-        </section>
         <section class="panel telemetry-panel" id="telemetry">
           <div class="panel-head telemetry-head">
             <div><h2>Medições</h2></div>
@@ -238,6 +241,7 @@
             <span><i></i> <b id="sampleCount">0</b> amostras</span
             ><span>Tempo <b id="chartElapsed">0.0 s</b></span>
           </div>
+        </section>
         </section>
         <section class="bottom-grid">
           <article class="panel control-panel" id="connection">
@@ -287,7 +291,7 @@
           </article>
           <article class="panel params-panel" id="parameters">
             <div class="panel-head">
-              <div><h2>Parâmetros do motor</h2></div>
+              <div><h2>Parâmetros da planta</h2></div>
               <button class="text-button" id="paramsToggle">
                 Editar <span>↗</span>
               </button>

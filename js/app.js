@@ -23,6 +23,10 @@
     reference: 0,
     thetaDot: 0,
     u: 0,
+    pidIntegral: 0,
+    pidDerivative: 0,
+    pidPreviousError: 0,
+    controlAccumulator: 0,
     lastCommand: 0,
     lastFrame: 0,
     accumulator: 0,
@@ -37,6 +41,11 @@
       armFriction: 0.001,
       coulombFriction: 0.0001,
       simulationStepMs: 0.1,
+      virtualReference: 3.1416,
+      pidKp: 100,
+      pidKi: 10,
+      pidKd: 5,
+      pidLimit: 255,
     },
   };
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -94,6 +103,26 @@
     state.thetaDot +=
       (dt * (k1.thetaDot + 2 * k2.thetaDot + 2 * k3.thetaDot + k4.thetaDot)) /
       6;
+  }
+  function runVirtualPid() {
+    const error = state.reference - state.theta;
+    const proportional = state.params.pidKp * error;
+    state.pidIntegral = clamp(
+      state.pidIntegral + state.params.pidKi * CONTROL_PERIOD * error,
+      -200,
+      200,
+    );
+    const filter = 10;
+    state.pidDerivative =
+      (state.pidDerivative + state.params.pidKd * filter * (error - state.pidPreviousError)) /
+      (1 + filter * CONTROL_PERIOD);
+    state.pidPreviousError = error;
+    const pwm = clamp(
+      proportional + state.pidIntegral + state.pidDerivative,
+      -state.params.pidLimit,
+      state.params.pidLimit,
+    );
+    state.u = pwm / 255;
   }
   // Atualização visual e gráfico de telemetria
   function updateDisplay() {
@@ -252,6 +281,13 @@
     const simulationStep = state.params.simulationStepMs / 1000;
     const maxStepsPerFrame = Math.ceil(0.05 / simulationStep);
     while (state.accumulator >= simulationStep && steps < maxStepsPerFrame) {
+      if (!state.hil) {
+        state.controlAccumulator += simulationStep;
+        while (state.controlAccumulator >= CONTROL_PERIOD - 1e-12) {
+          state.controlAccumulator -= CONTROL_PERIOD;
+          runVirtualPid();
+        }
+      }
       integrate(simulationStep);
       state.accumulator -= simulationStep;
       state.simTime += simulationStep;
@@ -307,10 +343,15 @@
     state.reference = 0;
     state.thetaDot = 0;
     state.u = 0;
+    state.pidIntegral = 0;
+    state.pidDerivative = 0;
+    state.pidPreviousError = 0;
+    state.controlAccumulator = 0;
     state.stateSendAccumulator = 0;
     state.accumulator = 0;
     state.history = [];
     state.lastSample = 0;
+    syncOperationInputs();
     sample();
     updateDisplay();
     setText("systemStatus", "Aguardando");
@@ -453,6 +494,8 @@
   function setConnection(connected) {
     state.hil = connected;
     state.hilReady = false;
+    if (connected) state.u = 0;
+    document.querySelectorAll(".operation-grid input").forEach((input) => { input.disabled = connected; });
     $("controllerPill").textContent = connected ? "CONECTADO" : "OFFLINE";
     $("controllerPill").classList.toggle("online", connected);
     $("hilState").textContent = connected
@@ -576,6 +619,32 @@
   $("runBtn").addEventListener("click", () => setRunning(!state.running));
   $("resetBtn").addEventListener("click", reset);
   $("connectBtn").addEventListener("click", connectSerial);
+  const operationInputs = { virtualReference: "reference", pidKp: "pidKp", pidKi: "pidKi", pidKd: "pidKd", pidLimit: "pidLimit" };
+  function syncOperationInputs() {
+    $("virtualReference").value = String(state.reference);
+    for (const [id, key] of Object.entries(operationInputs)) if (id !== "virtualReference") $(id).value = String(state.params[key]);
+  }
+  function updateOperationParameter(event) {
+    const { id, valueAsNumber: value } = event.currentTarget;
+    if (!Number.isFinite(value)) return;
+    if (id === "virtualReference") {
+      if (Math.abs(value) > 2 * Math.PI) return;
+      state.reference = value;
+    } else if (id === "pidLimit") {
+      if (value < 1 || value > 255) return;
+      state.params.pidLimit = value;
+    } else {
+      if (value < 0) return;
+      state.params[operationInputs[id]] = value;
+    }
+    state.pidIntegral = 0;
+    state.pidDerivative = 0;
+    state.pidPreviousError = state.reference - state.theta;
+    updateDisplay();
+  }
+  document.querySelectorAll(".operation-grid input").forEach((input) => {
+    input.addEventListener("input", updateOperationParameter);
+  });
   // Elementos visuais e controles adicionais da interface
   const svgNs = "http://www.w3.org/2000/svg";
   const armOrbit = document.createElementNS(svgNs, "ellipse");
@@ -689,4 +758,5 @@
   sample();
   updateDisplay();
   updateSimulationStepReadout();
+  syncOperationInputs();
 })();

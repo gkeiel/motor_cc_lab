@@ -2222,3 +2222,72 @@ input {
 .bottom-grid {
   grid-template-columns: minmax(0, 1fr);
 }
+
+.operation-panel { min-width: 0; }
+.operation-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.operation-grid { padding-right: 0; padding-left: 0; }
+.operation-foot { border-top: 1px solid #e7edef; padding: 12px 17px; }
+.operation-foot > div { display: flex; gap: 8px; }
+.operation-panel .button { min-height: 34px; }
+.operation-panel button:disabled, .operation-panel input:disabled { opacity: .5; }
+@media (max-width: 700px) {
+.operation-foot { padding-right: 12px; padding-left: 12px; }
+}
+
+/* Layout principal: planta/controlador acima, sinais/medições abaixo. */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "heading heading heading"
+    "status status status"
+    "plant signals controller"
+    "measurements measurements motor";
+  column-gap: 16px;
+  row-gap: 16px;
+}
+.page-heading { grid-area: heading; }
+.status-strip { grid-area: status; }
+.workspace-grid {
+  display: contents;
+}
+.bottom-grid { display: contents; }
+.plant-panel { grid-area: plant; }
+.operation-panel { grid-area: controller; }
+.signal-panel { grid-area: signals; }
+.telemetry-panel { grid-area: measurements; margin-top: 0; }
+.params-panel { grid-area: motor; }
+.operation-grid { grid-template-columns: minmax(0, 1fr); }
+.operation-grid { padding-right: 18px; padding-left: 18px; }
+.operation-foot { justify-content: center; }
+.operation-foot > div { justify-content: center; }
+@media (max-width: 1000px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "heading heading"
+      "status status"
+      "plant plant"
+      "signals controller"
+      "measurements measurements"
+      "motor motor";
+  }
+}
+@media (max-width: 700px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "heading"
+      "status"
+      "plant"
+      "signals"
+      "controller"
+      "measurements"
+      "motor";
+  }
+}

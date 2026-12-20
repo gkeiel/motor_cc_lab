@@ -20,9 +20,10 @@ Os seguintes programas de controladores estão disponíveis:
 
 1. Sirva esta pasta em `localhost` ou por HTTPS.
 2. Abra `index.html` no navegador.
+3. Insira os parâmetros do controlador e selecione **Iniciar**.
 3. Para usar o *HIL*, conecte um Arduino com o programa instalado e selecione **Conectar** na interface.
 
-A simulação local não executa um controlador próprio, portanto para controle *HIL* o microcontrolador deve responder ao protocolo usado pela página.
+A simulação local executa um controlador próprio, porém para controle *HIL* o microcontrolador deve responder ao protocolo usado pela página.
 
 ## Notas
 
