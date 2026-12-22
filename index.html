@@ -4,63 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
-    <title>Motor CC Lab - HIL</title>
+    <title>Motor CC Lab</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
         <a class="brand" href="#"><span class="brand-mark">M<span>↗</span></span><span>motor<span class="brand-light">lab</span></span></a>
-
         <nav class="nav-list">
-          <a class="nav-item active" href="#overview"
-            ><span>▦</span> Visão geral</a
-          ><a class="nav-item" href="#telemetry"><span>⌁</span> Medições</a>
+          <a class="nav-item active" href="#overview"><span>▦</span> Visão geral</a>
+          <a class="nav-item" href="#telemetry"><span>⌁</span> Medições</a>
         </nav>
       </aside>
       <main class="main" id="overview">
         <section class="page-heading">
-          <div>
-            <h1>Motor CC</h1>
-            <p>
-              Controle real e planta virtual. Explore o controle de posição e velocidade angular com seu Arduino em malha fechada.
-            </p>
-          </div>
+          <div><h1>Motor CC</h1><p>Controle real e planta virtual. Explore o controle de posição e velocidade angular com seu Arduino em malha fechada.</p></div>
         </section>
         <section class="status-strip">
-          <div class="status-main">
-            <span class="pulse" id="statusPulse"></span>
-            <div>
-              <small>ESTADO DO SISTEMA</small
-              ><b id="systemStatus">Aguardando</b>
-            </div>
-          </div>
+          <div class="status-main"><span class="pulse" id="statusPulse"></span><div><small>ESTADO DO SISTEMA</small><b id="systemStatus">Aguardando</b></div></div>
           <div class="status-divider"></div>
-          <div class="status-item">
-            <span class="status-icon teal">⌘</span
-            ><span
-              ><small>CONTROLADOR</small
-              ><b id="controllerStatus">Desconectado</b></span
-            >
-          </div>
-          <div class="status-item">
-            <span class="status-icon">◷</span
-            ><span
-              ><small>TEMPO DE EXECUÇÃO</small><b id="elapsed">00:00.00</b></span
-            >
-          </div>
-          <div class="status-item">
-            <span class="status-icon">ϟ</span
-            ><span
-              ><small>PASSO DE SIMULAÇÃO</small
-              ><b><span id="simulationStepValue">0,1 ms</span></b></span
-            >
-          </div>
-          <div class="status-right">
-            <span class="mode-pill"
-              ><i></i> <span id="modeLabel">SIMULAÇÃO LOCAL</span></span
-            >
-          </div>
+          <div class="status-item"><span class="status-icon teal">⌘</span><span><small>CONTROLADOR</small><b id="controllerStatus">Desconectado</b></span></div>
+          <div class="status-item"><span class="status-icon">◷</span><span><small>TEMPO DE EXECUÇÃO</small><b id="elapsed">00:00.00</b></span></div>
+          <div class="status-item"><span class="status-icon">ϟ</span><span><small>PASSO DE SIMULAÇÃO</small><b><span id="simulationStepValue">0,1 ms</span></b></span></div>
+          <div class="status-right"><span class="mode-pill"><i></i><span id="modeLabel">SIMULAÇÃO LOCAL</span></span></div>
         </section>
         <section class="workspace-grid">
           <article class="panel plant-panel">
@@ -74,47 +40,22 @@
                 class="motor-svg"
                 viewBox="0 0 720 420"
                 role="img"
-                aria-label="Animação de um motor CC com eixo rotativo"
-              >
+                aria-label="Animação de um motor CC com eixo rotativo">
                 <defs>
-                  <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#84f2cf" />
-                    <stop offset="1" stop-color="#31b992" />
-                  </linearGradient>
+                  <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#84f2cf" /><stop offset="1" stop-color="#31b992" /></linearGradient>
                 </defs>
                 <circle cx="360" cy="210" r="155" fill="#dce7e3" stroke="#758984" stroke-width="3" />
                 <circle cx="360" cy="210" r="145" fill="#f4f8f6" stroke="#a2b2ad" stroke-width="2" />
                 <circle cx="360" cy="210" r="132" fill="#e8f0ed" stroke="#afbfba" />
                 <circle cx="360" cy="210" r="118" fill="none" stroke="#c8d5d0" stroke-dasharray="2 8" />
-                <text x="360" y="32" text-anchor="middle" fill="#536b63" font-size="12" font-family="Arial" font-weight="700">VISTA SUPERIOR</text>
+                <text x="360" y="32" text-anchor="middle" fill="#536b63" font-size="12" font-family="Arial" font-weight="700">VISTA FRONTAL</text>
                 <circle cx="360" cy="210" r="34" fill="#d1dbd8" stroke="#71817e" stroke-width="2" />
                 <circle cx="360" cy="210" r="25" fill="#e5f5ef" stroke="#27856d" stroke-width="2" />
                 <circle cx="360" cy="210" r="7" fill="#27856d" />
                 <g id="armGroup">
-                  <path
-                    id="armBeamShadow"
-                    d="M360 216 L488 216"
-                    stroke="#60786e"
-                    stroke-width="16"
-                    stroke-linecap="round"
-                    opacity=".18"
-                  />
-                  <path
-                    id="armBeam"
-                    d="M360 210 L488 210"
-                    stroke="url(#armGrad)"
-                    stroke-width="13"
-                    stroke-linecap="round"
-                  />
-                  <circle
-                    id="armTip"
-                    cx="488"
-                    cy="210"
-                    r="11"
-                    fill="#a5ffe7"
-                    stroke="#203f39"
-                    stroke-width="5"
-                  />
+                  <path id="armBeamShadow" d="M360 216 L488 216" stroke="#60786e" stroke-width="16" stroke-linecap="round" opacity=".18" />
+                  <path id="armBeam" d="M360 210 L488 210" stroke="url(#armGrad)" stroke-width="13" stroke-linecap="round" />
+                  <circle id="armTip" cx="488" cy="210" r="11" fill="#a5ffe7" stroke="#203f39" stroke-width="5" />
                 </g>
                 <g id="referenceGroup">
                   <path id="referenceBeam" d="M360 210 L488 210" stroke="#83958e" stroke-width="3" stroke-dasharray="7 6" />
@@ -122,38 +63,20 @@
                 </g>
               </svg>
               <div class="stage-caption">
-                <span
-                  ><i class="legend-dot arm-dot"></i> Eixo do motor
-                  <b>θ</b></span
-                ><span
-                  ><i class="legend-dot pend-dot"></i> Referência <b>θ*</b></span
-                >
+                <span><i class="legend-dot arm-dot"></i> Eixo do motor <b>θ</b></span>
+                <span><i class="legend-dot pend-dot"></i> Referência <b>θ*</b></span>
               </div>
-              <div class="stage-hint" id="stageHint">
-                Pressione iniciar
-              </div>
+              <div class="stage-hint" id="stageHint">Pressione iniciar</div>
             </div>
             <div class="plant-footer">
-              <div>
-                <span class="footer-label">POSIÇÃO ANGULAR</span
-                ><strong id="thetaValue">0.00 rad</strong>
-                <div class="mini-track"><i id="thetaTrack"></i></div>
-              </div>
-              <div>
-                <span class="footer-label">REFERÊNCIA ANGULAR</span
-                ><strong id="referenceValue">0.00 rad</strong>
-                <div class="mini-track"><i id="referenceTrack"></i></div>
-              </div>
-              <div>
-                <span class="footer-label">TORQUE</span
-                ><strong id="torqueValue">0.000 <small>N·m</small></strong>
-                <div class="torque-bar"><i id="torqueTrack"></i></div>
-              </div>
+              <div><span class="footer-label">POSIÇÃO ANGULAR</span><strong id="thetaValue">0.00 rad</strong><div class="mini-track"><i id="thetaTrack"></i></div></div>
+              <div><span class="footer-label">REFERÊNCIA ANGULAR</span><strong id="referenceValue">0.00 rad</strong><div class="mini-track"><i id="referenceTrack"></i></div></div>
+              <div><span class="footer-label">TORQUE</span><strong id="torqueValue">0.000 <small>N·m</small></strong><div class="torque-bar"><i id="torqueTrack"></i></div></div>
             </div>
           </article>
           <article class="panel operation-panel" id="operationPanel">
-            <div class="panel-head"><div>
-              <h2>Parâmetros do controlador</h2></div>
+            <div class="panel-head">
+              <div><h2>Controlador virtual</h2></div>
             </div>
             <div class="param-grid operation-grid">
               <label><span>Referência angular <small>θ<sup>*</sup></small></span><div><input id="virtualReference" type="number" min="-6.283" max="6.283" step="0.01" value="3.14"><small>rad</small></div></label>
@@ -162,86 +85,57 @@
               <label><span>Ganho integral <small>k<sub>i</sub></small></span><div><input id="pidKi" type="number" min="0" step="0.1"><small></small></div></label>
               <label><span>Ganho derivativo <small>k<sub>d</sub></small></span><div><input id="pidKd" type="number" min="0" step="0.1"><small></small></div></label>
             </div>
-            <div class="operation-foot"><div><button class="button button-quiet" id="resetBtn">Reiniciar</button><button class="button button-primary" id="runBtn"><span class="run-symbol">▶</span> Iniciar</button></div></div>
+            <div class="operation-foot">
+              <div><button class="button button-quiet" id="resetBtn">Reiniciar</button><button class="button button-primary" id="runBtn"><span class="run-symbol">▶</span> Iniciar</button></div>
+            </div>
           </article>
           <article class="panel signal-panel">
             <div class="panel-head">
               <div><h2>Sinais</h2></div>
             </div>
             <div class="signal-list">
-              <div class="signal-row">
-                <div class="signal-name">
-                  <i class="signal-mark green"></i
-                  ><span
-                  ><b>Posição angular</b><small>θ</small></span>
-                </div>
-                <strong id="thetaSignal">0.00 rad</strong
-                ><span class="signal-tag">PLANTA</span>
-              </div>
-              <div class="signal-row">
-                <div class="signal-name">
-                  <i class="signal-mark aqua"></i
-                  ><span
-                    ><b>Velocidade angular</b><small>ω</small></span
-                  >
-                </div>
-                <strong id="thetaDotSignal">0.00 <small>rad/s</small></strong
-                ><span class="signal-tag">PLANTA</span>
-              </div>
-              <div class="signal-row">
-                <div class="signal-name">
-                  <i class="signal-mark orange"></i
-                  ><span
-                    ><b>Controle</b
-                    ><small>u · PWM</small></span
-                  >
-                </div>
-                <strong id="controlSignal">0.000 <small>u</small></strong
-                ><span class="signal-tag hardware">ARDUINO</span>
-              </div>
+              <div class="signal-row"><div class="signal-name"><i class="signal-mark green"></i><span><b>Posição angular</b><small>θ</small></span></div><strong id="thetaSignal">0.00 rad</strong><span class="signal-tag">PLANTA</span></div>
+              <div class="signal-row"><div class="signal-name"><i class="signal-mark aqua"></i><span><b>Velocidade angular</b><small>ω</small></span></div><strong id="thetaDotSignal">0.00 <small>rad/s</small></strong><span class="signal-tag">PLANTA</span></div>
+              <div class="signal-row"><div class="signal-name"><i class="signal-mark orange"></i><span><b>Controle</b><small>u · PWM</small></span></div><strong id="controlSignal">0.000 <small>u</small></strong><span class="signal-tag hardware">CONTROLADOR</span></div>
             </div>
             <div class="controller-card">
               <div class="controller-top">
-                <span class="controller-icon">⌘</span
-                ><span
-                  ><b>Controle</b
-                  ><small>Executado no microcontrolador</small></span
-                ><span class="offline-pill" id="controllerPill">OFFLINE</span>
+                <span class="controller-icon">⌘</span>
+                <span><b>Controle HIL</b></span>
+                <span class="offline-pill" id="controllerPill">OFFLINE</span>
               </div>
-              <button class="button connect-button" id="connectBtn">
-                <span>⌘</span> Conectar Arduino
-              </button>
+              <button class="button connect-button" id="connectBtn"><span>⌘</span> Conectar controlador</button>
               <p id="serialSupport">Web Serial · 115200 baud</p>
             </div>
           </article>
-        <section class="panel telemetry-panel" id="telemetry">
-          <div class="panel-head telemetry-head">
-            <div><h2>Medições</h2></div>
-            <div class="chart-legend">
-              <span><i class="legend-line aqua-line"></i> Posição angular <b>θ</b></span>
-              <span><i class="legend-line green-line"></i> Referência <b>θ*</b></span>
+          <section class="panel telemetry-panel" id="telemetry">
+            <div class="panel-head telemetry-head">
+              <div><h2>Medições</h2></div>
+              <div class="chart-legend">
+                <span><i class="legend-line aqua-line"></i> Posição angular <b>θ</b></span>
+                <span><i class="legend-line green-line"></i> Referência <b>θ*</b></span>
+              </div>
+              <div class="chart-controls">
+                <button class="range-btn active" data-range="5">5 s</button>
+                <button class="range-btn" data-range="10">10 s</button>
+                <button class="range-btn" data-range="30">30 s</button>
+              </div>
             </div>
-            <div class="chart-controls">
-              <button class="range-btn active" data-range="5">5 s</button
-              ><button class="range-btn" data-range="10">10 s</button
-              ><button class="range-btn" data-range="30">30 s</button>
+            <div class="chart-wrap">
+              <div class="chart-ylabels">
+                <span>π rad</span>
+                <span>π/2 rad</span>
+                <span>0 rad</span>
+                <span>−π/2 rad</span>
+                <span>−π rad</span>
+              </div>
+              <canvas id="telemetryChart" aria-label="Gráfico de medições"></canvas>
             </div>
-          </div>
-          <div class="chart-wrap">
-            <div class="chart-ylabels">
-                <span>π rad</span><span>π/2 rad</span><span>0 rad</span
-              ><span>−π/2 rad</span><span>−π rad</span>
+            <div class="chart-footer">
+              <span><i></i><b id="sampleCount">0</b> amostras</span>
+              <span>Tempo <b id="chartElapsed">0.0 s</b></span>
             </div>
-            <canvas
-              id="telemetryChart"
-              aria-label="Gráfico de medições"
-            ></canvas>
-          </div>
-          <div class="chart-footer">
-            <span><i></i> <b id="sampleCount">0</b> amostras</span
-            ><span>Tempo <b id="chartElapsed">0.0 s</b></span>
-          </div>
-        </section>
+          </section>
         </section>
         <section class="bottom-grid">
           <article class="panel control-panel" id="connection">
@@ -250,164 +144,42 @@
               <span class="offline-pill" id="hilState">NÃO CONECTADO</span>
             </div>
             <div class="connection-flow">
-              <div class="flow-node">
-                <div class="flow-icon virtual">◉</div>
-                <span
-                  ><b>Motor CC simulado</b
-                  ><small>Modelo angular · <span id="connectionFrequencyValue">10 kHz</span></small></span
-                >
-              </div>
-              <div class="flow-link">
-                <i></i><small>UART / USB</small><i></i>
-              </div>
-              <div class="flow-node">
-                <div class="flow-icon arduino">⌘</div>
-                <span
-                  ><b>Arduino físico</b
-                  ><small>Controlador em tempo real</small></span
-                >
-              </div>
+              <div class="flow-node"><div class="flow-icon virtual">◉</div><span><b>Motor CC simulado</b><small>Modelo angular · <span id="connectionFrequencyValue">10 kHz</span></small></span></div>
+              <div class="flow-link"><i></i><small>UART / USB</small><i></i></div>
+              <div class="flow-node"><div class="flow-icon arduino">⌘</div><span><b>Arduino físico</b><small>Controlador em tempo real</small></span></div>
             </div>
             <div class="protocol-box">
-              <div>
-                <span>PROTOCOLO SERIAL</span><b>JSON por linha · 115200 baud</b>
-              </div>
+              <div><span>PROTOCOLO SERIAL</span><b>JSON por linha · 115200 baud</b></div>
               <button id="protocolToggle">Ver formato <span>↗</span></button>
             </div>
             <pre
               class="protocol-example"
               id="protocolExample"
-              hidden
-            ><code>← Arduino → navegador: {"u":0.42}
-→ navegador → Arduino: {"t":1.234,"theta":0.12,"alpha":3.08,"theta_dot":0.0,"alpha_dot":0.1}</code></pre>
+              hidden>
+<code>← Arduino → navegador: {"u":0.42}
+→ navegador → Arduino: {"t":1.234,"theta":0.12,"alpha":3.08,"theta_dot":0.0,"alpha_dot":0.1}</code>            </pre>
             <div class="safety-note">
               <span>ⓘ</span>
-              <p>
-                O Arduino envia <b>u</b> entre −1 e +1. A planta devolve estado
-                e velocidade a cada ciclo. Em modo local, use o controle
-                virtual.
-              </p>
+              <p>O Arduino envia <b>u</b> entre −1 e +1. A planta devolve estado e velocidade a cada ciclo. Em modo local, use o controle virtual.</p>
             </div>
           </article>
           <article class="panel params-panel" id="parameters">
             <div class="panel-head">
               <div><h2>Parâmetros da planta</h2></div>
-              <button class="text-button" id="paramsToggle">
-                Editar <span>↗</span>
-              </button>
+              <button class="text-button" id="paramsToggle">Editar <span>↗</span></button>
             </div>
             <div class="param-grid">
-              <label
-                ><span>Resistência da armadura <small>R</small></span>
-                <div>
-                  <input
-                    id="armLength"
-                    type="number"
-                    min="0.05"
-                    max="0.5"
-                    step="0.01"
-                    value="0.10"
-                    disabled
-                  /><small>m</small>
-                </div></label
-              ><label
-                ><span>Constante de velocidade <small>Kb</small></span>
-                <div>
-                  <input
-                    id="pendLength"
-                    type="number"
-                    min="0.1"
-                    max="0.6"
-                    step="0.01"
-                    value="0.10"
-                    disabled
-                  /><small>m</small>
-                </div></label
-              ><label
-                ><span>Massa equivalente <small>m</small></span>
-                <div>
-                  <input
-                    id="pendMass"
-                    type="number"
-                    min="0.01"
-                    max="0.5"
-                    step="0.01"
-                    value="0.0002"
-                    disabled
-                  /><small>kg</small>
-                </div></label
-              ><label
-                ><span>Gravidade <small>g</small></span>
-                <div>
-                  <input
-                    id="gravity"
-                    type="number"
-                    min="1"
-                    max="15"
-                    step="0.1"
-                    value="0.10"
-                    disabled
-                  /><small>m/s²</small>
-                </div></label
-              ><label
-                ><span>Inércia do rotor <small>J</small></span>
-                <div>
-                  <input
-                    id="pendInertia"
-                    type="number"
-                    min="0.00001"
-                    max="0.1"
-                    step="0.00001"
-                    value="4.0"
-                    disabled
-                  /><small>kg·m²</small>
-                </div></label
-              ><label
-                ><span>Inércia do conjunto</span>
-                <div>
-                  <input
-                    id="armInertia"
-                    type="number"
-                    min="0.0001"
-                    max="1"
-                    step="0.001"
-                    value="0.018"
-                    disabled
-                  /><small>kg·m²</small>
-                </div></label
-              ><label
-                ><span>Torque por PWM</span>
-                <div>
-                  <input
-                    id="motorGain"
-                    type="number"
-                    min="0.01"
-                    max="1"
-                    step="0.01"
-                    value="0.3"
-                    disabled
-                  /><small>N·m/u</small>
-                </div></label
-              >
-                          <label>
-                <span>Fricção do braço</span>
-                <div>
-                  <input id="armFriction" type="number" min="0" max="0.1" step="0.0001" value="0.03" disabled />
-                  <small>N·m·s/rad</small>
-                </div>
-              </label>
-              <label>
-                <span>Passo de simulação</span>
-                <div>
-                  <input id="simulationStep" type="number" min="0.01" max="0.50" step="0.01" value="0.1" disabled />
-                  <small>ms</small>
-                </div>
-              </label></div>
-            <div class="param-foot">
-              <span
-                >Integração numérica · RK4</span
-              ><button id="applyParams" disabled>Aplicar alterações</button>
+              <label><span>Resistência da armadura <small>R</small></span><div><input id="armLength" type="number" min="0.05" max="0.5" step="0.01" value="0.10" disabled /><small>m</small></div></label>
+              <label><span>Constante de velocidade <small>Kb</small></span><div><input id="pendLength" type="number" min="0.1" max="0.6" step="0.01" value="0.10" disabled /><small>m</small></div></label>
+              <label><span>Massa equivalente <small>m</small></span><div><input id="pendMass" type="number" min="0.01" max="0.5" step="0.01" value="0.0002" disabled /><small>kg</small></div></label>
+              <label><span>Gravidade <small>g</small></span><div><input id="gravity" type="number" min="1" max="15" step="0.1" value="0.10" disabled /><small>m/s²</small></div></label>
+              <label><span>Inércia do rotor <small>J</small></span><div><input id="pendInertia" type="number" min="0.00001" max="0.1" step="0.00001" value="4.0" disabled /><small>kg·m²</small></div></label>
+              <label><span>Inércia do conjunto</span><div><input id="armInertia" type="number" min="0.0001" max="1" step="0.001" value="0.018" disabled /><small>kg·m²</small></div></label>
+              <label><span>Torque por PWM</span><div><input id="motorGain" type="number" min="0.01" max="1" step="0.01" value="0.3" disabled /><small>N·m/u</small></div></label>
+              <label><span>Fricção do braço</span><div><input id="armFriction" type="number" min="0" max="0.1" step="0.0001" value="0.03" disabled /><small>N·m·s/rad</small></div></label>
+              <label><span>Passo de simulação</span><div><input id="simulationStep" type="number" min="0.01" max="0.50" step="0.01" value="0.1" disabled /><small>ms</small></div></label>
             </div>
+            <div class="param-foot"><span>Integração numérica · RK4</span><button id="applyParams" disabled>Aplicar alterações</button></div>
           </article>
         </section>
       </main>
