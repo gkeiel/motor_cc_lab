@@ -28,6 +28,7 @@
     pidPreviousError: 0,
     controlAccumulator: 0,
     lastCommand: 0,
+    hilStartTime: 0,
     lastFrame: 0,
     accumulator: 0,
     stateSendAccumulator: 0,
@@ -37,14 +38,14 @@
     serialBuffer: "",
     params: {
       armJ: 0.018,
-      motorGain: 0.24,
-      armFriction: 0.001,
+      motorGain: 0.3,
+      armFriction: 0.003,
       coulombFriction: 0.0001,
       simulationStepMs: 0.1,
       virtualReference: 3.1416,
-      pidKp: 100,
-      pidKi: 10,
-      pidKd: 5,
+      pidKp: 80,
+      pidKi: 0,
+      pidKd: 15,
       pidLimit: 255,
     },
   };
@@ -64,6 +65,32 @@
     if (el) el.textContent = value;
   };
   const CONTROL_PERIOD = 0.002;
+
+  // Cada planta fornece seu vetor; o enquadramento serial não depende da planta.
+  function getPlantStateVector() {
+    return [state.theta, state.thetaDot];
+  }
+  function encodeStatePacket(values) {
+    if (!Array.isArray(values) || values.length < 1 || values.length > 255) {
+      throw new RangeError("O vetor HIL precisa ter entre 1 e 255 estados.");
+    }
+    if (!values.every(Number.isFinite)) {
+      throw new TypeError("O vetor HIL contém um estado que não é finito.");
+    }
+
+    const packet = new Uint8Array(3 + values.length * 4);
+    packet[0] = 0xa5;
+    packet[1] = 0x5a;
+    const view = new DataView(packet.buffer);
+    let checksum = 0;
+    values.forEach((value, index) => {
+      const offset = 2 + index * 4;
+      view.setFloat32(offset, value, true);
+      for (let byte = 0; byte < 4; byte++) checksum ^= packet[offset + byte];
+    });
+    packet[packet.length - 1] = checksum;
+    return packet;
+  }
 
   // Modelo angular simplificado do motor CC.
   function accelerations(x) {
@@ -274,6 +301,10 @@
       return;
     }
     if (!state.lastFrame) state.lastFrame = now;
+    if (state.hilReady) {
+      const t = Math.max(0, (now - state.hilStartTime) / 1000);
+      state.reference = (Math.PI / 2) * Math.sin((2 * Math.PI * t) / 10);
+    }
     const elapsed = Math.min(0.05, (now - state.lastFrame) / 1000);
     state.lastFrame = now;
     state.accumulator += elapsed;
@@ -360,7 +391,9 @@
   function processLine(line) {
     if (line === "HIL_READY") {
       state.hilReady = true;
-      state.lastCommand = performance.now();
+      state.hilStartTime = performance.now();
+      state.reference = 0;
+      state.lastCommand = state.hilStartTime;
       setText("controllerPill", "HIL PRONTO");
       $("controllerPill")?.classList.add("online");
       setText("hilState", "HIL ATIVO");
@@ -465,27 +498,7 @@
   }
   async function sendState() {
     if (!state.writer || !state.running || !state.hilReady) return;
-    // theta_1 e zero na vertical superior, como no offset +pi do encoder do sketch.
-    const fields = [
-      Math.round(state.theta * 1000),
-      0,
-      Math.round(state.thetaDot * 100),
-    ];
-    const packet = new Uint8Array(9);
-    packet[0] = 0xa5;
-    packet[1] = 0x5a;
-    let checksum = 0;
-    fields.forEach((value, index) => {
-      const bounded = clamp(value, -32768, 32767),
-        encoded = bounded < 0 ? bounded + 65536 : bounded,
-        lo = encoded & 255,
-        hi = encoded >> 8;
-      packet[2 + index * 2] = lo;
-      packet[3 + index * 2] = hi;
-      checksum ^= lo ^ hi;
-    });
-    packet[8] = checksum;
-    await state.writer.write(packet);
+    await state.writer.write(encodeStatePacket(getPlantStateVector()));
   }
   function showSerialError(message) {
     setText("stageHint", message);
@@ -593,6 +606,7 @@
   async function disconnectSerial() {
     state.reading = false;
     state.hilReady = false;
+    state.reference = Number($("virtualReference").value) || 0;
     state.u = 0;
     state.serialPwm = null;
     if (state.linkTimer) clearInterval(state.linkTimer);
@@ -669,7 +683,7 @@
     protocolCaption.textContent = "Binário / diagnóstico CSV · 115200 baud";
   const protocolCode = $("protocolExample").querySelector("code");
   protocolCode.textContent =
-    "Amostragem do Nano: 2 ms (500 Hz)\nNavegador → Nano: posição (mrad), campo reservado (0), velocidade (0,01 rad/s) e XOR\nNano → navegador: PWM inteiro (-255 a +255)\nDiagnóstico CSV: 10 Hz";
+    "Amostragem do Nano: 2 ms (500 Hz)\nNavegador → Nano: A5 5A | N valores float32 little-endian (N = n_estado configurado em hil.set) | XOR dos 4N bytes\nNano → navegador: U,<PWM inteiro de -255 a +255>\nA quantidade e a ordem dos estados devem corresponder ao vetor recebido no sketch.";
   $("protocolToggle").addEventListener("click", () => {
     const pre = $("protocolExample");
     pre.hidden = !pre.hidden;
